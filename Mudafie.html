@@ -1,0 +1,76 @@
+<!doctype html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qrup 2 · Müdafiə</title><style>
+body{background:#f6f7f4;color:#20372e;font:17px/1.65 system-ui;margin:0}main{max-width:810px;padding:clamp(22px,5vw,68px);margin:auto;background:white}h1,h2{font-family:Georgia,serif;line-height:1.22;letter-spacing:-.025em}h1{font-size:2.5em}h2{margin-top:2em;color:#155744;border-top:1px solid #d7e5de;padding-top:1.2em}strong,a{color:#155744}li{margin-bottom:1em}li::marker{font-weight:bold;color:#155744}hr{display:none}code{font-size:.92em}ol{padding-left:1.6em}
+@media print{body{font-size:11pt}main{padding:0}h2:not(:first-of-type){break-before:page;margin-top:0}h1,h2,strong{break-after:avoid}li,p{break-inside:avoid}a{color:inherit}}
+</style><main><h1>Qrup 2 · 10 dəqiqəlik müdafiə</h1>
+<p>Təklif olunan bölgüdə hər üzvə iki dəqiqə düşür. Mətn danışıq üçün dayaqdır. Qrafikləri göstərməyə, misalları izah etməyə və canlı sınağa vaxt saxlayın. <a href="https://ev.asadov.tech">Saytı</a> və <code>Ames-offline.html</code> faylını əvvəlcədən açın. Şəbəkə olmasa belə, ikinci faylda bütün proqnozlar işləyəcək.</p>
+<h2>00:00–02:00 · Həsənəli Asadov</h2>
+<p><strong>Slayd 1 · İlk 40 saniyə</strong></p>
+<p>Salam. Biz ikinci qrupuq. Təsəvvür edin ki, eyni şəhərdə iki ev satılır. Hər ikisinin yaşayış sahəsi 157 kvadratmetrdir. Birində tikinti materialları daha keyfiyyətlidir, digəri isə daha çox tələb olan məhəllədədir. Sizcə, qiymətləri eyni olmalıdırmı?</p>
+<p>[Bir neçə saniyə cavab gözlə.] Bu sualı məlumatla araşdırdıq. Məqsədimiz ev haqqında bildiklərimizdən istifadə edib onun satış qiymətini dollarla hesablamaqdır. Sonda eyni evin keyfiyyət balını dəyişəcəyik və modelin qiymətə necə reaksiya verdiyini canlı göstərəcəyik.</p>
+<p><strong>Slayd 2 · Növbəti 80 saniyə</strong></p>
+<p>Mənbəyimiz Kaggle-ın House Prices yarışmasıdır. Məlumatlar ABŞ-ın Ayova ştatındakı Ames şəhərində 2006–2010-cu illəri əhatə edir. Satış qiyməti ədədi, kəsilməz dəyişəndir. Buna görə qarşımızda reqressiya məsələsi var.</p>
+<p>[Cədvəldə üç sətri göstər.] Təlim faylında 81 sütun görürük. Id sətir nömrəsidir. SalePrice tapmağa çalışdığımız qiymətdir. Bunları çıxanda 79 əlamət qalır. Buraya tikilmə ili, yerüstü sahə, otaq sayı, məhəllə və başqa xüsusiyyətlər daxildir.</p>
+<p>Kaggle testində 1 459 ev var, qiymətlərini görmürük. Ona görə qiyməti məlum olan 1 460 evi özümüz də böldük. 1 168 evdə modeli öyrətdik və parametrləri seçdik. 292 evin proqnoz xətasını yalnız seçim bitəndən sonra ölçdük. Beləliklə, modelin əvvəllər görmədiyi evlərdə işləməsini yoxladıq.</p>
+<p>İndi Riad qiymətlə ən sıx əlaqəli əlamətləri göstərəcək.</p>
+<h2>02:00–04:00 · Riad Qurbanov</h2>
+<p><strong>Slayd 3 · 60 saniyə</strong></p>
+<p>Əvvəlcə rəqəmlə ifadə olunan əlamətləri satış qiyməti ilə müqayisə etdik. Pearson əmsalı mənfi birdən müsbət birə qədər dəyişir. Müsbət qiymət iki dəyişənin eyni istiqamətdə dəyişməyə meyilli olduğunu göstərir.</p>
+<p>[İlk iki sütunu göstər.] Ümumi keyfiyyət üçün əmsal 0,791, yerüstü yaşayış sahəsi üçün 0,709-dur. Sahə vacibdir, amma keyfiyyətin əlaqəsi daha güclüdür. Bu, keyfiyyət bir bal qalxanda evin 79 faiz bahalaşması demək deyil. Məhəllə, evin yaşı və başqa xüsusiyyətlər də birlikdə dəyişə bilər.</p>
+<p>Qarajın sahəsi ilə tutumu oxşar məlumat verir. Bir-birinə güclü bağlı əlamətlər xətti modelin əmsallarını qeyri-sabit edə bilər. Buna görə Ridge və Lasso kimi modelləri də yoxladıq.</p>
+<p><strong>Slayd 4 · 60 saniyə</strong></p>
+<p>Satış qiymətlərinin medianı 163 min, ortası isə təxminən 181 min dollardır. Sağ tərəfdəki azsaylı bahalı evlər ortanı yuxarı çəkir. Ən yüksək satış qiyməti 755 min dollardır. Bu müşahidələri qiymətlərinə görə silmədik.</p>
+<p>100 minlik ev üçün 110 min, 200 minlik ev üçün 220 min desək, hər iki halda 10 faiz artıq qiymət demişik. Dollarla səhvlər fərqlənir. Loqarifmlərin fərqi isə hər ikisində eynidir. Kaggle da bu müqayisə prinsipindən istifadə edir.</p>
+<p>Qiymətlər müsbət olduğu üçün natural loqarifm götürdük. Asimmetriya 1,883-dən 0,121-ə endi. Proqnozu yenidən dollarla göstərmək üçün eksponent funksiyasını tətbiq etdik. İndi Vaqif boş xanaların emalını izah edəcək.</p>
+<h2>04:00–06:00 · Vaqif Pashayev</h2>
+<p><strong>Slayd 5 · 60 saniyə</strong></p>
+<p>Məlumatı təmizləyərkən ən vacib qərarlardan biri boş xanaların mənasını anlamaq oldu. Məsələn, hovuz keyfiyyəti sütununda 1 453 xana boşdur. Bu sütuna orta keyfiyyət yazsaq, hovuzu olmayan evlərə də hovuz keyfiyyəti vermiş olarıq. Lüğətə baxdıq və belə halları ayrıca kateqoriya kimi saxladıq.</p>
+<p>Digər tərəfdən, 259 evdə küçəyə baxan hissənin uzunluğu məlum deyil. Həmin ədədi dəyərləri medianla əvəz etdik. Elektrik sistemində bir boş qeyd var. Buna ən çox rast gəlinən kateqoriyanı verdik.</p>
+<p>Bu statistikaları hər çarpaz yoxlama addımında ayrıca öyrənirik. Əgər bütün məlumatdan əvvəlcədən median hesablasaq, yoxlanılan evlər də modelin hazırlığına təsir edər. Pipeline bu ardıcıllığı qoruyur.</p>
+<p><strong>Slayd 6 · 60 saniyə</strong></p>
+<p>[Əvvəlcə yaş sətrini göstər.] Ev 1997-ci ildə tikilib, 2010-cu ildə satılıbsa, satış zamanı yaşı 13-dür. Modelin bu əlaqəni özü tapmasını gözləmədən ona ayrıca əlamət kimi veririk. Eyni qayda ilə ümumi sahə, təmirdən keçən müddət, hamamların çəkili sayı, eyvanların sahəsi, qaraj və zirzəminin mövcudluğu, keyfiyyətlə sahənin qarşılıqlı təsirini yaratdıq.</p>
+<p>Məhəllə adlarını bir, iki, üç kimi sıralamaq düzgün olmazdı. Bu, süni üstünlük sırası yarada bilərdi. OneHotEncoder hər kateqoriya üçün ayrıca sıfır və bir sütunu yaradır.</p>
+<p>Ədədi sütunları standartlaşdırdıq ki, fərqli ölçü vahidləri Ridge və Lasso cərimələrinə həddindən artıq təsir etməsin. Ayxan həmin modellərin nəticələrini müqayisə edəcək.</p>
+<h2>06:00–08:00 · Ayxan Aliyev</h2>
+<p><strong>Slayd 7 · 60 saniyə</strong></p>
+<p>Əvvəl özümüzə sadə müqayisə nöqtəsi qoyduq. Hər evə eyni median qiyməti versək, hansı xəta yaranar? Sonra dörd öyrənən modeli sınadıq. Linear əlamətlərin çəkili cəmini qurur. Ridge böyük əmsalların kvadratını cərimələyir. Lasso mütləq qiymətə cərimə tətbiq edir və bəzi əmsalları sıfıra endirə bilir. Gradient Boosting isə əvvəlki ağacların səhvlərini ardıcıl düzəldir.</p>
+<p>GridSearchCV ilə 22 variantı beş qatda müqayisə etdik. Hər addımda dörd qat təlimə, bir qat yoxlamaya getdi. Ən kiçik orta log-RMSE 0,12426 oldu. Bu nəticəni dərinliyi üç olan 450 ağaclı Gradient Boosting verdi. Lasso çox yaxındır. Aradakı fərq cəmi 0,00075-dir.</p>
+<p><strong>Slayd 8 · 60 saniyə</strong></p>
+<p>[Cədvəldə üfüqi olaraq birinci sətri izlə.] Yekun 292 evdə seçdiyimiz modelin orta mütləq xətası 16 009 dollar oldu. RMSE 27 318 dollardır. Fərqin səbəbi odur ki, RMSE böyük səhvləri kvadrata yüksəldərək onlara daha çox çəki verir.</p>
+<p>R² təxminən 0,903-dür. Yəni model sınaq qrupundakı qiymət dəyişkənliyinin təxminən 90,3 faizini izah edir. Bu rəqəm bir evin qiymətini nə qədər dəqiq bildiyimizi göstərmir.</p>
+<p>Sınaqda dollar xətalarına görə Linear, log-RMSE-yə görə Ridge önə çıxdı. Seçim qaydamızı sonradan dəyişsəydik, 292 ev artıq müstəqil yoxlama rolunu itirərdi. Baloglan indi böyük səhvlərdən birini və işlək tətbiqi göstərəcək.</p>
+<h2>08:00–10:00 · Baloglan Ahmadov</h2>
+<p><strong>Slayd 9 · 45 saniyə</strong></p>
+<p>Modelin harada səhv etdiyini də araşdırdıq. 692 nömrəli ev 755 min dollara satılıb, model isə təxminən 548 min proqnoz verib. Ən böyük üç dollar səhvində də model bahalı evi aşağı qiymətləndirib. Bu, xüsusilə bahalı evlərdə ehtiyatlı olmağımız üçün əsasdır.</p>
+<p>Digər tərəfdən, Linear 171 min dollarlıq bir ev üçün təxminən 7 756 dollar proqnozlaşdırıb. Bu qədər böyük nisbi xəta onun log-RMSE göstəricisini pisləşdirir. Buna görə bir metrikaya baxmaqla bütün mənzərəni görə bilmirik.</p>
+<p><strong>Slayd 10 və canlı nümayiş · 30 saniyə</strong></p>
+<p>[Proqnoz səhifəsini aç, “Sıfırla” düyməsini bas. Nəticəni oxumaq üçün qısa fasilə ver.]</p>
+<p>College Creek məhəlləsindəki bu ev 1997-ci ildə tikilib. Yaşayış sahəsi təxminən 157 kvadratmetrdir. Dörd nümunədən birini əsas götürürük. Ekranda dəyişmədiyimiz digər xüsusiyyətlər həmin nümunədən gəlir. Hazırda keyfiyyət 7-dir. Model 188 867 dollar qiymət göstərir.</p>
+<p>[Keyfiyyəti 8 et.] İndi qiymət 209 615 dollar oldu. Fərq 20 748 dollardır. Bu, bir əlaməti dəyişdikdə modelin reaksiyasıdır. Real təmirin məhz bu qədər gəlir gətirəcəyinə zəmanət vermir.</p>
+<p><strong>Slayd 11–13 · Son 45 saniyə</strong></p>
+<p>Python təlim zamanı hər qatın məlumatını ayrıca hazırlayır. GridSearchCV beş qatda variantları müqayisə edir. Seçilən modellərin əmsallarını və ağaclarını data.js faylına yazırıq. React bu parametrlərə əsasən hesablayır. Dörd nümunədə nəticələri Python ilə müqayisə etdik. Vite tətbiqi statik fayla çevirir. Kodu GitHub-da saxlayırıq. Cloudflare üzərindən ev.asadov.tech domenini qoşduq.</p>
+<p>[Slayd 13-də sayt və GitHub linklərini göstər.] Hesablama istifadəçinin brauzerində baş verir. İnternet olmadan da işləyir. Son modeli bütün 1 460 evdə öyrədib 1 459 test evi üçün Kaggle faylını hazırladıq. Bu nəticələr həmin illərin Ames bazarına aiddir. Bakı üçün yerli və daha yeni satışlarla modeli yenidən öyrətməliyik. Təşəkkür edirik, suallarınızı cavablandırmağa hazırıq.</p>
+<hr />
+<h2>Müəllimin verə biləcəyi suallar</h2>
+<ol>
+<li><strong>Niyə klassifikasiya yox, reqressiya?</strong> Məqsəd konkret məbləğ tapmaqdır. “Ucuz, orta, bahalı” sinifləri istənsəydi, klassifikasiya qurardıq.</li>
+<li><strong>Niyə 81 sütundan 79-u əlamətdir?</strong> Id yalnız identifikatordur, SalePrice hədəfdir. 8 yeni əlamətdən sonra kodlaşdırmadan əvvəl 87 sütun var. One-hot kodlaşdırmadan sonra say daha da artır.</li>
+<li><strong>Kaggle neçə bal verdi?</strong> Hesaba fayl göndərilməyib. 0,12426 orta CV, 0,13210 isə 292 evlik yerli sınaq nəticəsidir. Gizli test balı məlum deyil.</li>
+<li><strong>Məlumat sızmasının qarşısını necə aldınız?</strong> Hər qatda imputasiya, kodlaşdırma və miqyaslamanı təlim hissəsində uyğunlaşdırdıq. Sətirdaxili çevirmələr digər sətirlərin qiymətlərini görmür. Bütün 1 460 evə aid qrafiklər təsvir üçündür.</li>
+<li><strong>Niyə median?</strong> Kəskin böyük və kiçik qiymətlər medianı ortadan daha az dəyişir. Median həm də mütləq xətanı minimumlaşdıran sabit proqnozdur.</li>
+<li><strong>Niyə ln, log1p yox?</strong> Hədəf qiymətlər müsbətdir. ln(y) müsabiqənin log-xətasına uyğundur. Sıfır ola bilən bəzi giriş əlamətləri üçün log1p(x) istifadə etdik.</li>
+<li><strong>Eksponent götürəndə orta qiymət alınır?</strong> Ümumiyyətlə yox. Orta log-qiymətin eksponenti həndəsi ortadır. Dollarla şərti orta hədəflənsəydi, çevirmə qərəzinə ayrıca baxardıq.</li>
+<li><strong>R² mənfi ola bilər?</strong> Bəli. 292 evin öz ortasını sabit proqnoz kimi götürməkdən daha böyük kvadratik xəta alınanda mənfi olur. Təlim medianı üçün burada −0,025-dir.</li>
+<li><strong>Niyə çarpaz yoxlama 5 qatdır?</strong> Kiçik məlumatda bir təsadüfi bölgüdən asılılığı azaltmaq və hesablama vaxtını idarə etmək üçün. Hər təlim evi bir dəfə yoxlama qatında olur.</li>
+<li><strong>GridSearchCV neçə dəfə modeli uyğunlaşdırdı?</strong> 1 median, 1 Linear, 6 Ridge, 6 Lasso, 8 Gradient Boosting variantı var. 22 × 5 = 110 qat üzrə uyğunlaşdırma. Ən yaxşı konfiqurasiyaların yenidən öyrədilməsi, aralıq və yekun təlim ayrıca aparılır.</li>
+<li><strong>Ridge və Lasso arasında əsas fərq nədir?</strong> Ridge L2 ilə çəkiləri kiçildir. Lasso L1 ilə bəzilərini tam sıfırlaya bilər. α cərimənin gücüdür.</li>
+<li><strong>Gradient Boosting ilə Random Forest necə fərqlənir?</strong> Birincidə ağaclar ardıcıl qurulur. Random Forest ayrı nümunələrdə qurulan ağacların proqnozlarını orta hesablayır.</li>
+<li><strong>Niyə ağac modelini də miqyasladınız?</strong> Ağacların bölünməsi əsasən qiymətlərin sırasından asılıdır. Vahid Pipeline müqayisəni və brauzer ixracını sadələşdirir. Miqyas xüsusilə xətti modellərin cərimələrinə təsir edir.</li>
+<li><strong>Əsas modelin üstünlüyü qətidirmi?</strong> Xeyr. Gradient Boosting üçün qatlar üzrə standart kənarlaşma təxminən 0,0145-dir. Lasso ilə 0,00075 fərq kiçikdir. Təkrar və iç-içə çarpaz yoxlama seçimin sabitliyini daha yaxşı ölçər.</li>
+<li><strong>80 faiz aralıq haradan gəlir?</strong> Hər təlim evi üçün onu görməmiş qat modelinin mütləq log-xətasını tapırıq. Bu xətaların 80-ci persentili təxminən 0,126-dır. Qiyməti exp(−0,126) və exp(0,126) ilə vururuq. Yoxlama qrupunda 232 ev aralığa düşdü. Bu empirik ölçüdür.</li>
+<li><strong>Yeni məhəllə gəlsə nə baş verər?</strong> OneHotEncoder naməlum kateqoriya üçün həmin sütun blokunu sıfır saxlayır. Saytda yalnız verilənlərdə olan 25 məhəlləni seçmək olur.</li>
+<li><strong>Sayt həqiqətən modeli işlədir?</strong> Bəli. Python miqyasları, kateqoriyaları, əmsalları və ağac düyünlərini ixrac edir. React təlim keçmiş parametrlərdən nəticəni hesablayır. Dörd evdə dörd modelin hər birini Python ilə tutuşdurduq.</li>
+<li><strong>Niyə otaq sayını dəyişəndə bəzən qiymət dəyişmir?</strong> Ağac yalnız öyrəndiyi hədd keçiləndə başqa budağa keçir. Üstəlik, otaq sayı dəyişsə də sahə eyni qala bilər. Bütün dəyişikliklər üçün qiymət artımı vəd edilmir.</li>
+<li><strong>Niyə Bakı üçün işlətmirik?</strong> Şəhər, valyuta, satış dövrü və mənzil fondu fərqlidir. Yeni tətbiqdə ərazini və vaxtı nəzərə alan ayrıca yoxlama vacibdir.</li>
+<li><strong>Layihəni necə inkişaf etdirərdiniz?</strong> Son satış ilini tam ayırıb zaman üzrə sınaq aparardıq. Bahalı evləri ayrıca təhlil edər, nadir kateqoriyaların birləşdirilməsini və əlavə modelləri obyektiv müqayisə edərdik.</li>
+</ol>
+</main></html>

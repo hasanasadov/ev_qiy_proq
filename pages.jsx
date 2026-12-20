@@ -327,6 +327,14 @@ export function Team() {
         <div className="sources">
           {[
             [
+              "İnteraktiv təqdimat",
+              "https://ev.asadov.tech/teqdimat.html",
+            ],
+            [
+              "Layihənin GitHub reposu",
+              "https://github.com/hasanasadov/ev_qiy_proq",
+            ],
+            [
               "Kaggle House Prices",
               "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
             ],

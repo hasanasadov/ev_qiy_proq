@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qrup 2 — Ev qiymətlərinin proqnozu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061517;color:#ecf6ed;font:22px/1.45 Arial,sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main{width:1280px;height:720px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--zoom));overflow:hidden;background:#0b2627}
+section{display:none;position:absolute;inset:0;padding:57px 73px 76px;background:#0b2627;--mint:#a6ebbf;--line:#ffffff26}
+section.live{display:flex;flex-direction:column;justify-content:center}
+.light{background:#f4f5ef;color:#103630;--mint:#196748;--line:#173e3225}
+h1,h2,p{margin:0}h1,h2,strong{font:normal 60px/1.1 Georgia,serif;letter-spacing:-2px}h1{font-size:77px}h2{margin-bottom:32px}p{font-size:25px;max-width:1040px;margin:14px 0;line-height:1.45}strong{display:block;color:var(--mint);font-size:88px}b,a{color:var(--mint)}
+small{font-size:18px}a{display:inline-block;text-underline-offset:7px;overflow-wrap:anywhere}
+.cover{background:linear-gradient(#01151955,transparent),url(@image:night) center 58%/cover;text-align:center}
+.cover.live{justify-content:flex-start;padding-top:47px}
+.cover p{margin:10px auto;font-size:21px}
+.cover h1{margin:8px auto}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px}
+.line{border-top:1px solid var(--line);padding:18px 0}
+.line b{display:block;font-size:28px}
+pre{font:21px/1.6 Menlo,Consolas,monospace;padding:24px 28px;background:#05181b;color:#a3efbc;border-left:4px solid #80cf9a;margin:10px 0 18px;white-space:pre-wrap}
+pre i{color:#ffc97f;font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:24px}td,th{text-align:right;padding:15px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}tbody tr:first-child{background:#b8e9cd;color:#0d342d;font-weight:700}
+.bars>div{display:grid;align-items:center;grid-template-columns:215px 1fr 88px;margin:19px 0;gap:14px}.bars i{height:22px;background:var(--mint);display:block;transform-origin:left}.bars b{text-align:right}
+figure{margin:0;display:flex;align-items:flex-end;height:260px;gap:5px;border-bottom:1px solid var(--line)}figure i{background:#a4ebc0;flex:1;transform-origin:bottom}
+img{width:100%;max-height:495px;object-fit:contain}
+nav{position:absolute;bottom:0;left:0;right:0;display:flex;padding:8px 30px;align-items:center;gap:12px;background:#061b1e;color:#fff;font-size:17px}nav span:first-child{margin-right:auto}button{background:transparent;border:1px solid #82af9c;color:inherit;min-height:42px;min-width:52px;border-radius:22px;font:inherit;padding:6px 14px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#b6edc9;color:#0a3028}button:disabled{opacity:.35}#progress{position:absolute;top:0;left:0;height:3px;background:#7eda9e;transition:width .45s}
+.live>*{animation:rise .54s both}.live>:nth-child(2){animation-delay:.12s}.live>:nth-child(3){animation-delay:.2s}.live .bars i,.live figure i,.live img{animation:open 1s cubic-bezier(.2,.8,.15,1) both;animation-delay:calc(var(--i,0)*35ms)}.live figure i{animation-name:column}.live .line,.live tr{animation:rise .6s both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}@keyframes open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes column{from{transform:scaleY(0)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{@page{size:1280px 720px;margin:0}body,main,section{display:block;position:static;overflow:visible;transform:none}section{height:720px;break-after:page;print-color-adjust:exact}nav{display:none}}
+</style>
+<main>
+<section class="cover"><b>Qrup 2</b><h1>Ev qiymətlərinin proqnozu</h1><p>Həsənəli Asadov, Riad Qurbanov, Vaqif Pashayev, Ayxan Aliyev, Baloglan Ahmadov</p></section>
+<section class="light"><h2>Eyni sahə, fərqli qiymət. Niyə?</h2><div class="split"><div><strong>1 460 ev</strong><p>Ames, Ayova, 2006–2010</p><p>79 əlamət əsasında satış qiymətini ABŞ dolları ilə proqnozlaşdırırıq.</p></div><div>
+<div class="line"><b>1 168 evdə təlim</b>Modelləri beş qatda müqayisə etdik.</div>
+<div class="line"><b>292 evdə yoxlama</b>Modeli seçəndən sonra xətanı ölçdük.</div>
+<div class="line"><b>1 459 test evi</b>Kaggle qiymətləri gizli saxlayır.</div></div></div></section>
+<section><h2>Qiymətlə ən güclü əlaqə keyfiyyətdədir</h2><div class="bars" id="corr"></div><p>1 460 satış üzrə Pearson əmsalı iki dəyişənin birlikdə necə dəyişdiyini göstərir. Səbəbiyyəti müəyyən etmək üçün əlavə təhlil lazımdır.</p></section>
+<section><h2>Qiymətin loqarifmini niyə götürdük?</h2><div class="split"><div><figure id="hist"></figure><small>0–800 min dollar, hər sütunda 25 min dollarlıq aralıq</small></div><div><strong>1,883 → 0,121</strong><p>Qiymət paylanmasının asimmetriyası azaldı. 100 min və 200 min dollarlıq evlərə 10% artıq qiymət verdikdə log-xəta eyni olur.</p></div></div><pre>x, y = features(fit), <i>np.log(fit.SalePrice)</i></pre></section>
+<section class="light"><h2>Hər boş xana eyni məna daşımır</h2><div class="split"><div><strong>1 453</strong><p>evin hovuzu yoxdur. Hovuzun keyfiyyətini ayrıca kateqoriya ilə işarələdik.</p></div><div><div class="line"><b>690 evdə kamin yoxdur</b>Bu evlərə süni keyfiyyət balı vermədik.</div><div class="line"><b>259 naməlum uzunluq</b>Küçə cəbhəsini təlim medianı ilə əvəz etdik.</div><div class="line"><b>1 naməlum elektrik sistemi</b>Ən çox rast gəlinən kateqoriyanı seçdik.</div></div></div></section>
+<section><h2>79 əlamətə 8 yeni əlamət əlavə etdik</h2><p>2010-cu ildə satılan 1997-ci il tikilisinin yaşını 13 il hesabladıq. Ümumi sahəyə zirzəmini də daxil etdik.</p><pre>x["Age"] = (x.YrSold - x.YearBuilt).clip(lower=0)
+x["TotalSF"] = x.GrLivArea + x.TotalBsmtSF.fillna(0)</pre><div class="split"><div class="line"><b>OneHotEncoder</b>Məhəllələr üçün ayrı ikili sütunlar yaratdıq.</div><div class="line"><b>StandardScaler</b>Ədədi sütunları hər təlim qatında ayrıca standartlaşdırdıq.</div></div></section>
+<section class="light"><h2>Beş qatda Gradient Boosting öndədir</h2><p>GridSearchCV ilə 22 variantı yoxladıq. Aşağı orta log-RMSE daha yaxşıdır.</p><div id="cv" class="bars"></div><p>450 ağac və 3 səviyyə dərinlik seçdik. Lasso ilə fərq cəmi 0,00075-dir.</p></section>
+<section><h2>292 evdə hansı model az yanıldı?</h2><table><thead><tr><th>Model</th><th>Log-RMSE</th><th>RMSE ($)</th><th>MAE ($)</th><th>R²</th></tr></thead><tbody id="rows"></tbody></table><p>Ridge log-RMSE üzrə, Linear isə dollarla ölçülən xətalarda öndədir. Modeli əvvəlcədən çarpaz yoxlamaya görə seçmişdik.</p></section>
+<section class="light"><h2>Ən böyük səhv bahalı evdə oldu</h2><div class="split"><div><small>692 nömrəli evin satış qiyməti</small><strong>$755 000</strong><small>Gradient Boosting proqnozu</small><strong>$548 368</strong></div><div><div class="line"><b>$206 632 fərq</b>Ən böyük üç mütləq xətanın hər üçündə də model bahalı evə aşağı qiymət verdi.</div><div class="line"><b>Linear üçün başqa bir risk</b>1171 nömrəli ev $171 000-a satıldı. Linear cəmi $7 756 proqnoz verdi. Bu səhv log-RMSE-ni artırdı.</div></div></div></section>
+<section class="light"><h2>Keyfiyyət balını dəyişin</h2><div class="split"><div><p>College Creek, 157 m², 1997-ci il</p><strong id="price"></strong><p>Gradient Boosting proqnozu</p><div id="choices"></div><p id="difference"></p></div><img src="@image:day" alt="Nümunə evi təsvir edən illüstrasiya"></div><small>1580 nömrəli evdə yalnız keyfiyyət balını dəyişirik. Real təmirin gəliri fərqli ola bilər.</small></section>
+<section><h2>Modeli seçən Python kodu</h2><pre>pipe = <i>Pipeline</i>([("prep", preprocessing(x)), ("reg", model)])</pre><p>Hər qatın məlumatını ayrıca hazırlamaqla yoxlama məlumatının təlimə təsirini azaldırıq.</p><pre>search = <i>GridSearchCV</i>(pipe, grid, scoring="neg_root_mean_squared_error",
+                      cv=FOLDS, n_jobs=2, error_score="raise")
+search.fit(x, y)
+selected[name] = search.best_estimator_</pre><a href="https://github.com/hasanasadov/ev_qiy_proq/blob/main/ames.py" target="_blank">ames.py faylında təlim kodunu açın</a></section>
+<section class="light"><h2>Modeldən işlək sayta</h2><div class="split" style="grid-template-columns:4fr 5fr;gap:30px"><div><div class="line"><b>Python</b>Əmsalları, miqyasları və ağacları data.js faylına yazdıq.</div><div class="line"><b>React və JavaScript</b>predict.js brauzerdə hesablayır. 16 nəticəni Python ilə tutuşdurduq.</div><div class="line"><b>Vite, GitHub və Cloudflare</b>Statik saytı yığdıq, kodu GitHub-a göndərdik və domeni Cloudflare üzərindən qoşduq.</div></div><img src="@image:demo" alt="Tətbiqin gecə rejimində proqnoz səhifəsi"></div></section>
+<section><div class="split" style="grid-template-columns:2.6fr 1fr"><div><h2>Modeli özünüz sınayın</h2><p>292 evdə orta mütləq xəta 16 009 dollar oldu. Nəticələr 2006–2010-cu illərin Ames bazarına aiddir. Bakı üçün yeni yerli satış məlumatları lazımdır.</p><div class="line"><b>Canlı sayt</b><a target="_blank" href="https://ev.asadov.tech">ev.asadov.tech</a></div><div class="line"><b>Kod və notebook</b><a target="_blank" href="https://github.com/hasanasadov/ev_qiy_proq">github.com/hasanasadov/ev_qiy_proq</a></div><a target="_blank" href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data">Kaggle House Prices məlumatları</a></div><img src="@image:analysis" alt="Mobil analiz səhifəsi"></div></section>
+<nav><i id="progress"></i><span id="name"></span><span id="page"></span><button id="prev" aria-label="Əvvəlki">←</button><button id="next" aria-label="Növbəti">→</button><button id="full">Tam ekran</button></nav></main>
+<script type="module">
+/*PREDICT*/
+const el=id=>document.getElementById(id), names=['Həsənəli Asadov','Riad Qurbanov','Vaqif Pashayev','Ayxan Aliyev','Baloglan Ahmadov']
+const sections=[...document.querySelectorAll('section')]
+const decimal=(n,d=5)=>n.toFixed(d).replace('.',','),number=n=>Math.round(n).toLocaleString('en-US').replaceAll(',',' ')
+function bars(id,entries,max,d){el(id).innerHTML=entries.map(([label,value],i)=>`<div><span>${label}</span><i style="width:${100*value/max}%;--i:${i*3}"></i><b>${decimal(value,d)}</b></div>`).join('')}
+bars('corr',Object.values(data.corr).slice(0,5).map((n,i)=>[['Keyfiyyət','Yaşayış sahəsi','Qaraj tutumu','Qaraj sahəsi','Zirzəmi sahəsi'][i],n]),1,3)
+bars('cv',data.scores.map(s=>[s.model,s.cv]),.4,5)
+const counts=data.districts.all.hist
+el('hist').innerHTML=counts.map((n,i)=>`<i title="${n} ev" style="height:${100*n/Math.max(...counts)}%;--i:${i}"></i>`).join('')
+el('rows').innerHTML=data.scores.map(s=>`<tr><td>${s.model}</td><td>${decimal(s.logRMSE)}</td><td>${number(s.RMSE)}</td><td>${number(s.MAE)}</td><td>${decimal(s.R2)}</td></tr>`).join('')
+document.querySelectorAll('section').forEach(s=>s.querySelectorAll('.line,tr').forEach((e,i)=>e.style.setProperty('--i',i)))
+const base=profiles.find(p=>p.id===1580),quote=q=>predict(changeProfile(base,{OverallQual:q}))[data.winner]
+function showPrice(q){
+ const v=quote(q),diff=v-quote(7)
+ el('price').textContent='$'+number(v)
+ el('difference').textContent=q===7?'Başlanğıc balı 7/10':`7 balla fərq  ${diff>=0?'+':'−'}$${number(Math.abs(diff))}`
+ for(const b of el('choices').children)b.setAttribute('aria-pressed',+b.textContent===q)
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)el('price').animate([{opacity:.25,transform:'translateY(10px)'},{opacity:1,transform:'none'}],300)
+}
+for(let q=5;q<=10;q++){const b=document.createElement('button');b.textContent=q;b.onclick=()=>showPrice(q);el('choices').append(b)}
+showPrice(7)
+let at=0
+function go(i){at=Math.min(12,Math.max(0,i));sections.forEach((s,j)=>s.classList.toggle('live',j===at));el('name').textContent=names[Math.min(4,Math.floor(at/2))];el('page').textContent=(at+1)+' / 13';el('progress').style.width=(at+1)/13*100+'%';el('prev').disabled=!at;el('next').disabled=at===12;history.replaceState(null,'','#'+(at+1))}
+el('next').onclick=()=>go(at+1);el('prev').onclick=()=>go(at-1)
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
+document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'Kiçilt':'Tam ekran'
+document.onkeydown=e=>{if(e.key==='ArrowRight'||(e.key===' '&&!e.target.closest('button,a')))go(at+1);if(e.key==='ArrowLeft')go(at-1);if(e.key==='Home')go(0);if(e.key==='End')go(12);if(e.key==='f')el('full').click()}
+let touch;document.ontouchstart=e=>touch=e.touches[0].clientX;document.ontouchend=e=>{const diff=touch-e.changedTouches[0].clientX;if(Math.abs(diff)>60)go(at+Math.sign(diff))}
+function resize(){document.documentElement.style.setProperty('--zoom',Math.min(innerWidth/1280,innerHeight/720))}
+onresize=resize;resize();go((parseInt(location.hash.slice(1))||1)-1)
+</script></html>

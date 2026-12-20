@@ -3,3 +3,8 @@ dist/
 .env*
 .DS_Store
 .vercel/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/*.csv
+data/*.txt
