@@ -1,0 +1,344 @@
+/* Full-width sections with a consistent page gutter */
+.wrap {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(18px, 4.5vw, 94px);
+}
+footer.wrap {
+  padding-inline: clamp(18px, 4.5vw, 94px);
+}
+.home,
+.halves {
+  grid-template-columns: minmax(0, 1fr);
+}
+.halves .modelrow,
+.compare .modelrow {
+  grid-template-columns: 170px 1fr 105px;
+}
+.plot {
+  max-height: 480px;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.magnetic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.38s cubic-bezier(0.2, 1.55, 0.48, 1);
+}
+.result {
+  order: -1;
+  position: relative;
+  isolation: isolate;
+  background: #fbf5ef;
+  border-color: #e9e3db;
+}
+.hero {
+  position: static;
+  background: transparent;
+  isolation: auto;
+  flex: none;
+}
+.hero:before {
+  display: none;
+}
+.home-photo {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (min-width: 901px) {
+  .intro {
+    margin: 32px 0 24px;
+  }
+  .grid {
+    gap: 22px;
+  }
+  .result {
+    display: grid;
+    grid-template-columns: minmax(445px, 42%) 1fr;
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    min-height: clamp(365px, 27vw, 500px);
+    padding: 28px clamp(25px, 3vw, 58px);
+  }
+  .home-photo {
+    height: 100%;
+    width: 62%;
+    object-fit: cover;
+    object-position: center 79%;
+    right: 0;
+    left: auto;
+    top: 0;
+    mask-image: linear-gradient(90deg, transparent, #000 26%);
+    transform-origin: right center;
+  }
+  .hero,
+  .metrics,
+  .actions {
+    grid-column: 1;
+    min-height: unset;
+    padding: 0;
+    max-width: 620px;
+  }
+  .hero {
+    overflow: visible;
+  }
+  .hero .row {
+    gap: 20px;
+    justify-content: flex-start;
+  }
+  .price {
+    font-size: clamp(62px, 5.5vw, 87px);
+    margin: 6px 0;
+  }
+  .metrics {
+    margin: 23px 0 25px;
+    gap: 0;
+    grid-template-columns: 0.75fr 1fr 1.12fr;
+  }
+  .metrics > div + div {
+    padding-left: clamp(10px, 1.4vw, 24px);
+    border-color: #d9d6cd;
+  }
+  .metrics span {
+    font-size: 14px;
+    color: #516056;
+  }
+  .metrics b {
+    font-size: 20px;
+  }
+  .actions {
+    max-width: 470px;
+  }
+  .form,
+  .compare,
+  .content {
+    padding: 28px clamp(24px, 2.6vw, 48px) 32px;
+  }
+  .fields {
+    grid-template-columns: 1.35fr 1fr 1fr minmax(350px, 1.8fr);
+    gap: 22px clamp(15px, 2vw, 36px);
+  }
+  .fields .wide {
+    grid-column: auto;
+  }
+  .fields .range {
+    grid-column: span 2;
+  }
+  .grades button {
+    height: 46px;
+  }
+  .range strong {
+    line-height: 19px;
+  }
+  .range input {
+    margin: 21px 0 9px;
+  }
+  .grades {
+    gap: 6px;
+  }
+  .pin {
+    display: flex;
+    position: fixed;
+    bottom: 20px;
+    right: 3%;
+    padding: 12px 20px;
+    border-radius: 14px;
+    color: white;
+    background: #154839;
+    z-index: 3;
+    gap: 20px;
+    box-shadow: 0 4px 18px #0003;
+  }
+  .pin b {
+    font-size: 19px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .fields {
+    grid-template-columns: 1.25fr 1fr 1fr 1.1fr;
+  }
+  .fields > :nth-child(7) {
+    grid-column: span 2;
+  }
+  .fields > :nth-child(6) {
+    grid-column: span 2;
+  }
+  .fields > :nth-child(5) {
+    grid-column: span 2;
+  }
+  .fields > :nth-child(4) {
+    grid-column: span 2;
+  }
+  .hero .row {
+    gap: 12px;
+  }
+  .metrics span {
+    font-size: 13px;
+  }
+  .home-photo {
+    width: 55%;
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+}
+@media (max-width: 900px) {
+  .result {
+    background: white;
+  }
+  .hero {
+    isolation: isolate;
+    position: relative;
+    min-height: calc(41.25cqw + 181px);
+    background: transparent;
+  }
+  .home-photo {
+    bottom: auto;
+    top: calc(181px - 25.42cqw);
+    width: 100%;
+    mask-image: linear-gradient(transparent, #000 23%);
+  }
+  .metrics,
+  .actions {
+    background: white;
+  }
+  .result {
+    background: linear-gradient(#fbf5ef 60%, white 60%);
+  }
+}
+@media (max-width: 600px) {
+  .wrap,
+  footer.wrap {
+    padding-inline: 4%;
+  }
+  .halves .modelrow,
+  .compare .modelrow {
+    grid-template-columns: 120px 1fr 76px;
+  }
+  .hero {
+    min-height: calc(41.25cqw + 144px);
+  }
+  .home-photo {
+    top: calc(144px - 25.42cqw);
+  }
+  .magnetic {
+    gap: 5px;
+  }
+}
+/* AwardsPack nordic-furniture-reveal and native-view-transition-text-reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .home-photo {
+    animation: unveil 0.82s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .intro h1 {
+    animation: lift 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .intro p,
+  .member,
+  .content,
+  .fields > *,
+  .modelrow {
+    animation: lift 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .intro p,
+  .member:nth-child(2),
+  .fields > :nth-child(2),
+  .modelrow:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .member:nth-child(3),
+  .fields > :nth-child(3),
+  .modelrow:nth-child(3) {
+    animation-delay: 95ms;
+  }
+  .member:nth-child(4),
+  .fields > :nth-child(4),
+  .modelrow:nth-child(4) {
+    animation-delay: 140ms;
+  }
+  .member:nth-child(5),
+  .fields > :nth-child(n + 5),
+  .modelrow:nth-child(5) {
+    animation-delay: 180ms;
+  }
+  .member:nth-child(6) {
+    animation-delay: 220ms;
+  }
+  dialog[open] {
+    animation: lift 0.3s ease both;
+  }
+  @keyframes lift {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes unveil {
+    from {
+      opacity: 0.1;
+      clip-path: inset(0 0 0 40%);
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: scale(1);
+    }
+  }
+}
+@media print {
+  .pin {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .result {
+    grid-template-columns: minmax(0, 46%) 1fr;
+  }
+  .home-photo {
+    width: 53%;
+  }
+  .metrics {
+    grid-template-columns: 0.74fr 0.96fr 1fr;
+  }
+  .metrics span {
+    font-size: 13px;
+  }
+  .metrics > div + div {
+    padding-left: 9px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  .metrics span {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+  }
+  .actions button {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+}
+@media (min-width: 1201px) {
+  .home-photo {
+    width: 59.5%;
+  }
+}
+@media (min-width: 1700px) {
+  .home-photo {
+    object-position: 50% 69%;
+  }
+}
