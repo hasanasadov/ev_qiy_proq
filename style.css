@@ -6,11 +6,12 @@
     16px "Manrope Variable",
     Arial,
     sans-serif;
+  --surface: white;
   --ink: #192a24;
   --green: #155744;
   --muted: #61716b;
   --border: #dee3df;
-  --paper: #f7f8f5;
+  --paper: #f5f6f2;
   color: var(--ink);
   background: var(--paper);
   font-weight: 500;
@@ -69,19 +70,12 @@ summary:focus-visible {
 .wrap {
   margin: auto;
 }
-header {
-  border-bottom: 1px solid var(--border);
-  background: white;
-}
-.bar,
 .row,
 .intro,
 footer,
 .actions,
 .label,
 .address,
-.source,
-.brand,
 .text,
 .footnote,
 .sources,
@@ -90,69 +84,18 @@ summary {
   align-items: center;
   gap: 9px;
 }
-.bar,
 .row,
 .intro,
 footer,
 summary {
   justify-content: space-between;
 }
-.bar {
-  height: 82px;
-}
-.brand {
-  font:
-    bold 36px Georgia,
-    serif;
-  letter-spacing: -1.8px;
-  color: #123e31;
-}
-.brand svg {
-  width: 41px;
-  height: 39px;
-}
-nav {
-  display: flex;
-  height: 100%;
-  gap: clamp(20px, 3vw, 50px);
-}
-nav a,
-.source {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #56635e;
-  font-size: 15px;
-  font-weight: 650;
-}
-nav a {
-  border-bottom: 3px solid transparent;
-  padding: 3px 3px 0;
-}
-nav a[aria-current],
-nav a:hover {
-  color: var(--green);
-  border-bottom-color: var(--green);
-}
-.source,
 .outline,
 .control,
 .select select {
   border: 1px solid #d8ded9;
   border-radius: 11px;
-  background: white;
-}
-.source {
-  padding: 9px 16px;
-  color: var(--ink);
-  font-size: 14px;
-}
-.source svg {
-  width: 16px;
-}
-.k {
-  color: #188ec0;
-  font: 600 22px/1 Arial;
+  background: var(--surface);
 }
 h1,
 h2,
@@ -203,7 +146,7 @@ p {
   gap: 25px;
 }
 .card {
-  background: white;
+  background: var(--surface);
   border-radius: 22px;
   border: 1px solid var(--border);
   box-shadow: 0 3px 8px #273e2f03;
@@ -668,9 +611,6 @@ details[open] svg {
   gap: 14px 28px;
 }
 @media (max-width: 1100px) {
-  .wrap {
-    width: 94%;
-  }
   .grid {
     gap: 16px;
   }
@@ -699,9 +639,6 @@ details[open] svg {
     padding: 23px;
     min-height: 350px;
   }
-  .bar {
-    height: 72px;
-  }
   .intro {
     margin: 32px 0 25px;
   }
@@ -712,23 +649,6 @@ details[open] svg {
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-  .bar {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 14px 0 0;
-    gap: 12px;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 4px;
-  }
-  nav a {
-    padding: 7px 1px 14px;
-    font-size: 14px;
-    gap: 5px;
   }
   .hero {
     min-height: 430px;
@@ -771,19 +691,6 @@ details[open] svg {
   }
 }
 @media (max-width: 600px) {
-  .wrap {
-    width: 92%;
-  }
-  .brand {
-    font-size: 29px;
-  }
-  .brand svg {
-    width: 33px;
-    height: 32px;
-  }
-  .source {
-    padding: 7px 11px;
-  }
   .intro {
     margin: 25px 0 18px;
   }
@@ -800,13 +707,6 @@ details[open] svg {
   }
   .intro p {
     font-size: 14px;
-  }
-  nav a {
-    font-size: 13px;
-    gap: 4px;
-  }
-  nav svg {
-    width: 15px;
   }
   .hero {
     padding: 16px 17px;
@@ -936,9 +836,6 @@ details[open] svg {
   }
 }
 @media (max-width: 400px) {
-  nav svg {
-    display: none;
-  }
   .eyebrow {
     max-width: 115px;
   }
@@ -960,7 +857,7 @@ details[open] svg {
 }
 @media print {
   body {
-    background: white;
+    background: var(--surface);
   }
   body:has(dialog[open])
     :is(header, footer, .intro, .grid, .compare, .footnote, article button) {

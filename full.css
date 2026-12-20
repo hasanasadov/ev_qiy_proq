@@ -237,11 +237,9 @@ footer.wrap {
 /* AwardsPack nordic-furniture-reveal and native-view-transition-text-reveal */
 @media (prefers-reduced-motion: no-preference) {
   .home-photo {
-    animation: unveil 0.82s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: unveil 0.92s cubic-bezier(0.23, 1, 0.32, 1) both;
   }
-  .intro h1 {
-    animation: lift 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
-  }
+
   .intro p,
   .member,
   .content,
@@ -288,12 +286,10 @@ footer.wrap {
   }
   @keyframes unveil {
     from {
-      opacity: 0.1;
-      clip-path: inset(0 0 0 40%);
+      clip-path: inset(0 0 0 65%);
       transform: scale(1.04);
     }
     to {
-      opacity: 1;
       clip-path: inset(0);
       transform: scale(1);
     }

@@ -1,3 +1,4 @@
+import { RevealTitle, DotGrid, Member, useRowFlip } from "./effects";
 import React, { useState } from "react";
 import { BookOpen, Check, ChevronDown } from "lucide-react";
 import { Select, districts, money, number, decimal } from "./shared";
@@ -43,8 +44,9 @@ export function Analysis() {
   return (
     <>
       <div className="intro">
+        <DotGrid />
         <div>
-          <h1>Satışların analizi</h1>
+          <RevealTitle>Satışların analizi</RevealTitle>
           <p>
             1 460 ev, 25 məhəllə və 79 əlamət əsasında Ames bazarının mənzərəsi.
           </p>
@@ -69,7 +71,8 @@ export function Analysis() {
         <div className="hist" onMouseLeave={() => focus(null)}>
           {hist.map((v, i) => (
             <button
-              key={i}
+              key={area + i}
+              style={{ "--i": i }}
               className={bin === i ? "active" : ""}
               aria-label={
                 i * 25 + "–" + (i + 1) * 25 + " min dollar, " + v + " ev"
@@ -133,6 +136,7 @@ export function Analysis() {
 
 export function Models() {
   const [sort, choose] = useState("cv");
+  const rowRef = useRowFlip(sort);
   const cols = {
     cv: "CV log-RMSE",
     logRMSE: "Log-RMSE",
@@ -144,20 +148,30 @@ export function Models() {
   return (
     <>
       <div className="intro">
+        <DotGrid />
         <div>
-          <h1>Modellərin müqayisəsi</h1>
+          <RevealTitle>Modellərin müqayisəsi</RevealTitle>
           <p>1 168 evdə beşqat çarpaz yoxlama, 292 evdə yekun sınaq.</p>
         </div>
       </div>
       <section className="card content">
         <h2>Qiymətləndirmə nəticələri</h2>
+        <label className="metric-select">
+          Müqayisə meyarı
+          <Select
+            label="Müqayisə meyarı"
+            options={cols}
+            value={sort}
+            change={choose}
+          />
+        </label>
         <div className="scroll">
           <table>
             <thead>
               <tr>
                 <th>Model</th>
                 {Object.entries(cols).map(([k, name]) => (
-                  <th key={k}>
+                  <th key={k} className={sort === k ? "shown" : ""}>
                     <button aria-pressed={sort === k} onClick={() => choose(k)}>
                       {name}
                       {sort === k && (k === "R2" ? " ↑" : " ↓")}
@@ -166,7 +180,7 @@ export function Models() {
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody ref={rowRef}>
               {[...data.scores]
                 .sort((a, b) => (a[sort] - b[sort]) * (sort === "R2" ? -1 : 1))
                 .map((row) => (
@@ -178,7 +192,7 @@ export function Models() {
                       )}
                     </td>
                     {Object.keys(cols).map((k) => (
-                      <td key={k}>
+                      <td key={k} className={sort === k ? "shown" : ""}>
                         {["MAE", "RMSE"].includes(k)
                           ? number(row[k])
                           : decimal(row[k], 5)}
@@ -190,9 +204,11 @@ export function Models() {
           </table>
         </div>
         <p>
-          Sıralamaq üçün sütun başlığına toxunun. Birinci ədədi sütun model
-          seçimini, qalanları yekun yoxlamanı göstərir. R² üçün yüksək, xətalar
-          üçün aşağı nəticə daha yaxşıdır.
+          <span className="table-help">
+            Sıralamaq üçün sütun başlığına toxunun.{" "}
+          </span>
+          CV log-RMSE model seçimini, digər göstəricilər yekun yoxlamanı əks
+          etdirir. R² üçün yüksək, xətalar üçün aşağı nəticə daha yaxşıdır.
         </p>
         <p>
           <b>Gradient Boosting</b> çarpaz yoxlamada ən aşağı log-RMSE verdi.
@@ -283,8 +299,9 @@ export function Team() {
   return (
     <>
       <div className="intro">
+        <DotGrid />
         <div>
-          <h1>Qrup 2</h1>
+          <RevealTitle>Qrup 2</RevealTitle>
           <p>Ev qiymətlərinin proqnozu · Reqressiya layihəsi</p>
         </div>
       </div>
@@ -297,16 +314,7 @@ export function Team() {
           ["Ayxan Aliyev", "Modellər və parametr axtarışı"],
           ["Baloglan Ahmadov", "Xəta təhlili və canlı nümayiş"],
         ].map(([name, role]) => (
-          <div className="member" key={name}>
-            <span>
-              {name
-                .split(" ")
-                .map((w) => w[0])
-                .join("")}
-            </span>
-            <b>{name}</b>
-            <p>{role}</p>
-          </div>
+          <Member key={name} name={name} role={role} />
         ))}
       </section>
       <section className="card content">

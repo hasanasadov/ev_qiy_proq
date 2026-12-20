@@ -1,10 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  House,
   MapPin,
-  ChartNoAxesCombined,
-  Users,
   Layers,
   RotateCcw,
   Minus,
@@ -20,7 +17,6 @@ import {
   Star,
   X,
   BookOpen,
-  ArrowUpRight,
   Printer,
 } from "lucide-react";
 import "@fontsource-variable/manrope";
@@ -28,23 +24,22 @@ import "./style.css";
 import "./full.css";
 import data from "./data";
 import { MagneticButton, Price } from "./motion";
-import photo from "./ames.png";
+import day from "./ames-day.jpg";
+import night from "./ames-night.jpg";
+import { Navigation, current } from "./navigation";
+import {
+  RevealTitle,
+  DotGrid,
+  SpringLine,
+  PreviewLens,
+  SampleCard,
+  motionAllowed,
+} from "./effects";
+import "./design.css";
 import { profiles, predict, changeProfile, ft2 } from "./predict";
 import { Analysis, Models, Team } from "./pages.jsx";
 import { districts, money, Select, decimal } from "./shared.jsx";
 
-const tabs = [
-  ["Proqnoz", House, "proqnoz"],
-  ["Analiz", ChartNoAxesCombined, "analiz"],
-  ["Modellər", Layers, "modeller"],
-  ["Komanda", Users, "komanda"],
-];
-function current() {
-  return Math.max(
-    0,
-    tabs.findIndex((t) => "#" + t[2] === location.hash),
-  );
-}
 function App() {
   const [page, setPage] = useState(current);
   useEffect(() => {
@@ -57,43 +52,7 @@ function App() {
   }, []);
   return (
     <>
-      <header>
-        <div className="wrap bar">
-          <a href="#proqnoz" className="brand" aria-label="Ames, əsas səhifə">
-            <svg
-              width="42"
-              height="40"
-              viewBox="0 0 42 40"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M1 19 21 2l20 17v18h-6V21L21 9 7 21v16H1Z" />
-              <path d="m11 23 10-9 10 9v14h-6V25l-4-3-4 3v12h-6Z" />
-            </svg>
-            Ames
-          </a>
-          <nav>
-            {tabs.map(([name, Icon, slug], i) => (
-              <a
-                key={slug}
-                href={"#" + slug}
-                aria-current={page === i ? "page" : undefined}
-              >
-                <Icon />
-                {name}
-              </a>
-            ))}
-          </nav>
-          <a
-            className="source"
-            target="_blank"
-            rel="noreferrer"
-            href="https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data"
-          >
-            <span className="k">k</span>Kaggle <ArrowUpRight />
-          </a>
-        </div>
-      </header>
+      <Navigation page={page} />
       <main className="wrap">
         <div hidden={page !== 0}>
           <Estimate />
@@ -190,8 +149,9 @@ function Estimate() {
   return (
     <>
       <div className="intro">
+        <DotGrid />
         <div>
-          <h1>Ev qiymətlərinin proqnozu</h1>
+          <RevealTitle>Ev qiymətlərinin proqnozu</RevealTitle>
           <p>Evin xüsusiyyətlərini dəyişdikcə qiymət avtomatik yenilənir.</p>
         </div>
         <MagneticButton className="outline" onClick={() => show("sample")}>
@@ -322,7 +282,9 @@ function Estimate() {
           </div>
         </section>
         <section className="card result">
-          <img src={photo} alt="" className="home-photo" />
+          <img src={day} alt="" className="home-photo day" />
+          <img src={night} alt="" className="home-photo night" />
+          <PreviewLens day={day} night={night} />
           <div className="hero" ref={hero}>
             <div className="row">
               <span className="eyebrow">Təxmini satış qiyməti</span>
@@ -371,7 +333,12 @@ function Estimate() {
       {pin && (
         <button
           className="pin"
-          onClick={() => hero.current.scrollIntoView({ behavior: "smooth" })}
+          onClick={() =>
+            hero.current.scrollIntoView({
+              behavior: motionAllowed() ? "smooth" : "instant",
+              block: "center",
+            })
+          }
         >
           <span>{mode}</span>
           <b>{money(price)}</b>
@@ -392,11 +359,13 @@ function Estimate() {
             Model nəticələri
           </a>
         </div>
+        <SpringLine />
         {data.scores
           .filter((m) => m.model !== "Median")
           .map(({ model }) => (
             <button
               key={model}
+              aria-pressed={mode === model}
               className={"modelrow " + (mode === model ? "selected" : "")}
               onClick={() => setMode(model)}
             >
@@ -444,9 +413,9 @@ function Estimate() {
                 Hər nümunə Kaggle testindən bir evin xüsusiyyətlərini yükləyir.
               </p>
               {profiles.map((p) => (
-                <button
+                <SampleCard
                   key={p.id}
-                  className="sample row"
+                  className="sample"
                   onClick={() => {
                     reset(p);
                     modal.current.close();
@@ -460,7 +429,7 @@ function Estimate() {
                     </small>
                   </span>
                   {base.id === p.id && <Check />}
-                </button>
+                </SampleCard>
               ))}
             </>
           ) : (
